@@ -4,16 +4,16 @@ signal hit
 signal death
 
 @export_enum("black", "white") var state: String
-@export var speed = 300.0
-@export var jump_velocity = 0.0
+@export var speed = 200.0
+@export var jump_velocity = -200.0
 @export var hp = 3
 
-@onready var black: CollisionPolygon2D = $Black
+@onready var black: CollisionShape2D = $Black
 @onready var white: CollisionShape2D = $White
 
 
-var speed_dict = {"black": 300.0, "white": 200.0}
-var jump_dict = {"black": -200.0, "white": -250.0}
+var speed_dict = {"black": 200.0, "white": 175.0}
+var jump_dict = {"black": -225.0, "white": -250.0}
 var respawn_position: Vector2
 var death_count = 0
 
@@ -24,11 +24,15 @@ func switch() -> void:
 		if state == "black":
 			speed = speed_dict["black"]
 			jump_velocity = jump_dict["black"]
+			set_collision_mask_value(1, true)
+			set_collision_mask_value(2, false)
 			black.set_deferred("disabled", false)
 			white.set_deferred("disabled", true)
 		else:
 			speed = speed_dict["white"]
 			jump_velocity = jump_dict["white"]
+			set_collision_mask_value(1, false)
+			set_collision_mask_value(2, true)
 			black.set_deferred("disabled", true)
 			white.set_deferred("disabled", false)
 
@@ -57,7 +61,24 @@ func _physics_process(delta: float) -> void:
 			state = "white"
 		else:
 			state = "black"
-	
+			
+	if state == "black":
+		if velocity.x == 0 and velocity.y == 0:
+			$AnimatedSprite2D.play("blackidle")
+		elif not is_on_floor():
+			$AnimatedSprite2D.play("blackjump")
+		else:
+			$AnimatedSprite2D.play("blackmove")
+
+	else:
+		if velocity.x == 0 and velocity.y == 0:
+			$AnimatedSprite2D.play("whiteidle")
+		elif not is_on_floor():
+			$AnimatedSprite2D.play("whitejump")
+		else:
+			$AnimatedSprite2D.play("whitemove")
+
+			
 	switch()
 		
 func damage():
@@ -69,4 +90,5 @@ func damage():
 func die():
 	death.emit()
 	death_count += 1
+	await get_tree().create_timer(0.5)
 	global_position = respawn_position

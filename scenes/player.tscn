@@ -107,10 +107,11 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gofnd"]
-size = Vector2(5, 10)
+size = Vector2(5, 14)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxpnw"]
-size = Vector2(4, 3)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gofnd"]
+radius = 4.0
+height = 16.0
 
 [node name="Player" type="CharacterBody2D" unique_id=166048761]
 script = ExtResource("1_3vyb7")
@@ -119,13 +120,9 @@ script = ExtResource("1_3vyb7")
 sprite_frames = SubResource("SpriteFrames_gofnd")
 animation = &"blackidle"
 
-[node name="Black" type="CollisionPolygon2D" parent="." unique_id=1098660875]
-polygon = PackedVector2Array(-4, -3, -4, -6, -3, -6, -3, -7, 3, -7, 3, -6, 4, -6, 4, -1, 3, -1, 3, 0, 2, 0, 2, 1, 1, 1, 1, 2, 0, 2, 0, 3, -2, 3, -2, 1, -1, 1, -1, 0, 0, 0, 0, -1, 1, -1, 1, -2, 2, -2, 2, -5, 1, -5, 1, -6, -2, -6, -2, -5, -3, -5, -3, -3)
-
 [node name="White" type="CollisionShape2D" parent="." unique_id=553840098]
-position = Vector2(-0.5, -2)
+position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_gofnd")
 
-[node name="Foot" type="CollisionShape2D" parent="." unique_id=1993451589]
-position = Vector2(0, 6.5)
-shape = SubResource("RectangleShape2D_rxpnw")
+[node name="Black" type="CollisionShape2D" parent="." unique_id=1729415224]
+shape = SubResource("CapsuleShape2D_gofnd")

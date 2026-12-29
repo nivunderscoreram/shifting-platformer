@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://csee7obtvi3kl"]
+
+[ext_resource type="Script" uid="uid://ddw2x1jgpnel7" path="res://checkpoint.gd" id="1_yyywg"]
+
+[node name="Checkpoint" type="Area2D" unique_id=873942522]
+script = ExtResource("1_yyywg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
