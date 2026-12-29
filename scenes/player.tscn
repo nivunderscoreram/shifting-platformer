@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://s74rgwilycym"]
+
+[ext_resource type="Script" uid="uid://b2sshi1sddtbo" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gofnd"]
+
+[node name="Player" type="CharacterBody2D" unique_id=166048761]
+script = ExtResource("1_3vyb7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=165801636]
+sprite_frames = SubResource("SpriteFrames_gofnd")
+
+[node name="Black" type="CollisionShape2D" parent="." unique_id=530699581]
+
+[node name="White" type="CollisionShape2D" parent="." unique_id=553840098]
+
+[node name="Hitbox(es)" type="Area2D" parent="." unique_id=1336222701]
+
+[node name="WhiteHitbox" type="CollisionShape2D" parent="Hitbox(es)" unique_id=1038143152]
+unique_name_in_owner = true
+
+[node name="BlackHitbox" type="CollisionShape2D" parent="Hitbox(es)" unique_id=384396734]
+unique_name_in_owner = true
+
+[connection signal="body_entered" from="Hitbox(es)" to="." method="_on_hitboxes_body_entered"]
