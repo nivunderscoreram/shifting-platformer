@@ -5,36 +5,32 @@ signal death
 
 @export_enum("black", "white") var state: String
 @export var speed = 300.0
-@export var jump_velocity = -400.0
+@export var jump_velocity = 0.0
 @export var hp = 3
 
-@onready var black: CollisionShape2D = $Black
+@onready var black: CollisionPolygon2D = $Black
 @onready var white: CollisionShape2D = $White
-@onready var white_hit: CollisionShape2D = %WhiteHitbox
-@onready var black_hit: CollisionShape2D = %BlackHitbox
 
 
 var speed_dict = {"black": 300.0, "white": 200.0}
-var jump_dict = {"black": -300.0, "white": -400.0}
+var jump_dict = {"black": -200.0, "white": -250.0}
 var respawn_position: Vector2
 var death_count = 0
 
 func _ready() -> void:
 	respawn_position = global_position
 
-func switch(status: String) -> void:
-		speed = speed_dict[status]
-		jump_velocity = jump_dict[status]
-		if status == "black":
+func switch() -> void:
+		if state == "black":
+			speed = speed_dict["black"]
+			jump_velocity = jump_dict["black"]
 			black.set_deferred("disabled", false)
-			black_hit.set_deferred("disabled", false)
 			white.set_deferred("disabled", true)
-			white_hit.set_deferred("disabled", true)
 		else:
+			speed = speed_dict["white"]
+			jump_velocity = jump_dict["white"]
 			black.set_deferred("disabled", true)
-			black_hit.set_deferred("disabled", true)
 			white.set_deferred("disabled", false)
-			white_hit.set_deferred("disabled", false)
 
 		
 func _physics_process(delta: float) -> void:
@@ -62,7 +58,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			state = "black"
 	
-	switch(state)
+	switch()
 		
 func damage():
 	hit.emit()
@@ -73,8 +69,4 @@ func damage():
 func die():
 	death.emit()
 	death_count += 1
-
-
-func _on_hitboxes_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
-		damage()
+	global_position = respawn_position
