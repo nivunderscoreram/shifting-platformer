@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ogc6d7xts66y"]
+
+[ext_resource type="Script" uid="uid://edha2ksdywf1" path="res://finish_line.gd" id="1_ojfi3"]
+
+[node name="FinishLine" type="Area2D" unique_id=30630623]
+script = ExtResource("1_ojfi3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
